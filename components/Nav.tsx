@@ -57,7 +57,7 @@ export function Nav() {
             className={`flex items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 ${
               scrolled
                 ? 'border-ink-900/10 bg-white/90 shadow-[0_12px_40px_-20px_rgba(20,23,28,0.35)] backdrop-blur-xl'
-                : 'border-ink-900/[0.06] bg-white/70 backdrop-blur-md'
+                : 'border-ink-900/[0.06] bg-white/85 backdrop-blur-md'
             }`}
           >
             <Link href="/" aria-label="AGRIVISION AI">

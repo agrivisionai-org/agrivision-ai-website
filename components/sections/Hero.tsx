@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Globe2, Layers, Hammer, Rocket } from 'lucide-react';
 import { CountUp } from '../primitives';
 import { FarmerWorking } from './FarmerWorking';
+import { HeroVideo } from './HeroVideo';
 import { Tilt } from '../Tilt';
 
 // Honest positioning — the flagship product is live; the company is still early.
@@ -27,20 +28,8 @@ const HERO_STATS: HeroStat[] = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40">
-      {/* atmospheric depth — layered mesh + grid + grain */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="mesh-hero absolute inset-x-0 top-0 h-[820px]" />
-        <div className="absolute inset-x-0 top-0 h-[520px] grid-bg opacity-60" />
-        <div
-          className="animate-float-slow absolute -left-40 top-10 h-[560px] w-[560px] rounded-full blur-[2px]"
-          style={{ background: 'radial-gradient(circle, rgba(93,187,99,0.22), transparent 70%)' }}
-        />
-        <div
-          className="absolute -right-32 top-40 h-[520px] w-[520px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(10,132,255,0.12), transparent 70%)' }}
-        />
-        <div className="grain absolute inset-0 h-[820px]" />
-      </div>
+      {/* cinematic farming footage, in place of the former mesh + grain backdrop */}
+      <HeroVideo />
 
       <div className="container-narrow">
         {/* eyebrow */}
@@ -61,17 +50,17 @@ export function Hero() {
           initial={{ y: 26 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-7 max-w-4xl text-balance text-center font-display text-display-xl text-ink-900"
+          className="mx-auto mt-7 max-w-4xl text-balance text-center font-display text-display-xl text-white"
         >
           Driving innovation and growth in{' '}
-          <span className="gradient-text-green">agriculture with AI</span>
+          <span className="text-brand-secondary">agriculture with AI</span>
         </motion.h1>
 
         <motion.p
           initial={{ y: 18 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-6 max-w-2xl text-balance text-center text-base leading-relaxed text-ink-600 sm:text-lg"
+          className="mx-auto mt-6 max-w-2xl text-balance text-center text-base leading-relaxed text-white/85 sm:text-lg"
         >
           Our flagship product, YieldAI Global, is live in the USA, India, and Canada — AI crop advice,
           government market prices, weather, and scheme guidance, in the farmer&rsquo;s own language.
@@ -105,7 +94,7 @@ export function Hero() {
           <a href="#products" className="btn-secondary">
             Explore YieldAI Global
           </a>
-          <a href="#farmer" className="btn-ghost ml-1">
+          <a href="#farmer" className="btn-ghost ml-1 text-white/80 hover:text-white">
             See how farmers use it →
           </a>
         </motion.div>

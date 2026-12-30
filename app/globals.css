@@ -176,19 +176,6 @@
     mix-blend-mode: overlay; opacity: 0.6;
   }
 
-  /* ── Atmospheric depth (premium hero backdrop) ───────────────── */
-  .mesh-hero {
-    background:
-      radial-gradient(38% 44% at 18% 12%, rgba(93,187,99,0.28), transparent 62%),
-      radial-gradient(34% 40% at 84% 8%, rgba(10,132,255,0.14), transparent 60%),
-      radial-gradient(40% 48% at 76% 76%, rgba(255,92,43,0.10), transparent 64%),
-      radial-gradient(46% 52% at 40% 96%, rgba(15,107,62,0.12), transparent 66%);
-  }
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.035; mix-blend-mode: overlay;
-  }
-
   /* softer atmospheric wash for interior sections */
   .mesh-soft {
     background:
