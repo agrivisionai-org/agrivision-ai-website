@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView, type Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 
 export const fadeUp: Variants = {
@@ -34,12 +34,25 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  // Honour the OS setting. The investors components each call this already; doing
+  // it in the shared primitive covers every section that reveals on scroll.
+  //
+  // `initial` must NOT depend on this. useReducedMotion is false on the server,
+  // so branching there makes the server emit opacity:0 while a reduced-motion
+  // client renders the final styles, and React reports a hydration mismatch.
+  // Only `animate` and `transition` branch: neither affects server output, and
+  // a zero-length transition means the content simply appears, without motion
+  // and without waiting to be scrolled into view.
+  const reduce = useReducedMotion();
+
   return (
     <motion.div
       ref={ref}
       initial={eager ? { y } : { opacity: 0, y }}
-      animate={eager ? { y: 0 } : inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      animate={
+        reduce ? { opacity: 1, y: 0 } : eager ? { y: 0 } : inView ? { opacity: 1, y: 0 } : {}
+      }
+      transition={reduce ? { duration: 0 } : { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
       // The `reveal` class exists so the <noscript> rule in app/layout.tsx can force these
       // visible. Without JS, framer-motion never animates and the inline opacity:0 would
       // leave the whole page blank below the hero.
