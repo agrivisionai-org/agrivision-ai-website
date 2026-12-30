@@ -39,7 +39,7 @@ const TIMELINE = [
 const STATS = [
   { label: 'Flagship product', value: 'Live' },
   { label: 'Available in', value: '3 countries' },
-  { label: 'Languages', value: '13' },
+  { label: 'Languages', value: '14' },
   { label: 'Innovation', value: 'AI Powered' },
 ];
 
