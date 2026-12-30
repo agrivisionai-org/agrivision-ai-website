@@ -154,7 +154,7 @@ file, the component below it. To change copy, edit the array — not the JSX.
 
 | Section | Where | What it does |
 |---|---|---|
-| `Hero` | home | Headline, live status, primary CTA, animated farm scene |
+| `Hero` | home | Headline, live status, primary CTA, cinematic video backdrop |
 | `TechStack` | home | Technology strip |
 | `Products` | home | YieldAI flagship card, module grid, BuildVaillant venture card |
 | `Platform` | home | The 17 YieldAI modules in 4 themed groups + facts bar |
@@ -165,7 +165,6 @@ file, the component below it. To change copy, edit the array — not the JSX.
 | `Purpose` | /about | Mission, vision, motto cards + the YieldAI app banner |
 | `Team` | /about | Founder profile + leadership cards |
 | `Sustainability` | /about | Low-pesticide projections (labelled as models) |
-| `FarmerWorking` | via Hero | Animated tractor/field scene |
 | `FAQ` | /faq | Q&A + FAQPage JSON-LD |
 | `Careers`, `Contact` | /careers, /contact | Roles, contact routes and form |
 

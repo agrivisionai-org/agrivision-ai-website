@@ -46,20 +46,8 @@ const config: Config = {
         'shimmer': 'shimmer 2.4s linear infinite',
         'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
         'marquee': 'marquee 40s linear infinite',
-        'wheel': 'wheel 1.4s linear infinite',
-        'sway': 'sway 3.5s ease-in-out infinite',
-        'drift': 'drift 60s linear infinite',
-        'puff': 'puff 2.2s ease-out infinite',
       },
       keyframes: {
-        wheel: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
-        sway: { '0%,100%': { transform: 'rotate(-3deg)' }, '50%': { transform: 'rotate(3deg)' } },
-        drift: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(120px)' } },
-        puff: {
-          '0%': { transform: 'translateY(0) scale(0.6)', opacity: '0' },
-          '20%': { opacity: '0.6' },
-          '100%': { transform: 'translateY(-40px) scale(1.6)', opacity: '0' },
-        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-12px)' },
